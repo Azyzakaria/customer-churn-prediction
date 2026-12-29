@@ -22,6 +22,7 @@ function draw(){
  return '<button data-segment="'+dim+'" data-value="'+v+'" aria-pressed="'+(+$(dim).value===v)+'">'+label+'<b>'+pct(group.length?rate:NaN)+'</b><i style="width:'+rate*100+'%"></i><small>'+left+' churners / '+group.length+' records</small></button>'
  }).join('')
  page=0;table()
+ if(typeof updateReview==='function')updateReview()
 }
 function gains(P,k){
  const N=cohort.length,X=v=>55+465*v,Y=v=>246-215*v
@@ -48,7 +49,6 @@ function table(){
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view))
  document.querySelectorAll('[data-band]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.band===b))
 }
-$('modelnote').textContent='Random forest selected using grouped five-fold validation. Mean average precision '+DATA.cv['Random forest'].toFixed(3)+' versus '+DATA.cv['Logistic regression'].toFixed(3)+' for logistic regression. Full test AP '+DATA.metrics.average_precision.toFixed(3)+', ROC-AUC '+DATA.metrics.roc_auc.toFixed(3)+'. AP measures ranking performance, not accuracy. Filters change the cohort view, not this original evaluation.'
 for(let id of ['plan','complaints'])$(id).onchange=()=>{resetTable();draw()}
 $('segment').onchange=draw
 $('cap').oninput=draw

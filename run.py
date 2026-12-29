@@ -40,7 +40,8 @@ def run():
     cv.to_csv(out / 'validation.csv', index_label='fold_index')
     ranks.to_csv(out / 'capacity.csv', index=False)
     summary = dict(metrics=metrics, winner=name, cv=cv.mean().to_dict(),
-                   complaints=train.groupby('Complains').Churn.mean().tolist())
+                   complaints=train.groupby('Complains').Churn.mean().tolist(),
+                   cv_folds={name: cv[name].tolist() for name in cv.columns})
     (out / 'metrics.json').write_text(json.dumps(summary, indent=2), encoding='utf8')
     template = (ROOT / 'report-template.html').read_text(encoding='utf-8-sig')
     import numpy as np

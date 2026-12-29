@@ -89,3 +89,12 @@ Baseline plus the nine feature contributions reconstructs the model output befor
 This follows the additive path approach described by [treeinterpreter](https://github.com/andosa/treeinterpreter). It is not SHAP, a causal analysis or a global importance measure. Correlation and tree split order influence the allocation. The baseline is the average bootstrap tree root score, not the prediction at median inputs or the test churn rate. Contributions are score points on the 0–100 display scale. Rounding can create small apparent differences in the displayed equation.
 
 Run node test_explanations.cjs to verify path decomposition against a hand-calculated tree and all 643 Python test scores. This check uses Node.js built-in modules only.
+
+
+## Model evaluation and dashboard insights
+
+The dashboard separates original model evaluation from exploratory outreach planning. It shows fixed held-out AP, ROC-AUC and prevalence; a five-fold validation comparison; switchable precision–recall and ROC curves; and cohort-aware capacity comparisons and insights. Limitations pair each constraint with a proposed validation step. These presentation changes reuse the fitted forest and saved test scores. They are not evidence of retraining or improved model performance.
+
+`review-metrics.js` groups tied scores at the same curve threshold and preserves the saved independent tie order for fixed-capacity outreach. `model-review.js` renders the evidence and updates insights with the cohort and capacity. `run.py` includes saved fold scores in regenerated dashboard payloads. Run `node test_review.cjs` to compare the browser calculations against the saved scikit-learn metrics and every Python capacity result, including tests for tied scores and undefined metrics.
+
+The same evaluation and decision-review features are included in the repository preview and the live portfolio dashboard.
