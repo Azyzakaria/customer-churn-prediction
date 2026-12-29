@@ -1,0 +1,18 @@
+{
+  "metrics": {
+    "test_rows": 643,
+    "churners": 102,
+    "prevalence": 0.15863141524105753,
+    "average_precision": 0.8625592646139395,
+    "roc_auc": 0.9707332101047443
+  },
+  "winner": "Random forest",
+  "cv": {
+    "Logistic regression": 0.7563785153691208,
+    "Random forest": 0.8846638123198025
+  },
+  "complaints": [
+    0.0990484429065744,
+    0.841025641025641
+  ]
+}
